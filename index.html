@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONELIGHT — LED конструкции в Алматы</title>
+<meta name="description" content="ONELIGHT — модульные LED панели для гаража, салона, СТО, офиса и интерьера. Выберите дизайн и отправьте заявку в WhatsApp.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#05060a;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(circle at 14% 9%,rgba(0,220,255,.26),transparent 22%),
+    radial-gradient(circle at 86% 16%,rgba(155,105,255,.24),transparent 26%),
+    radial-gradient(circle at 50% 92%,rgba(255,205,95,.18),transparent 26%),
+    linear-gradient(180deg,#080a12 0%,#04050a 42%,#070812 100%);
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(135deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:46px 46px,46px 46px,88px 88px;
+  opacity:.72;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.container{max-width:1180px;margin:auto;padding:0 16px}
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:80;
+  background:rgba(5,7,13,.84);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{
+  width:48px;height:48px;position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(0,220,255,.18),rgba(155,105,255,.16)),#0e121d;
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 0 24px rgba(0,220,255,.18),inset 0 0 20px rgba(255,255,255,.06);
+}
+.logo-mark:before{content:"";position:absolute;left:12px;top:12px;width:22px;height:22px;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 16px rgba(255,255,255,.82)}
+.logo-mark:after{content:"";position:absolute;left:23px;top:8px;width:2px;height:31px;background:#fff;box-shadow:0 0 18px #fff}
+.logo-text b{display:block;font-size:23px;letter-spacing:3px;line-height:1;color:#fff}
+.logo-text span{display:block;color:#c7d3e6;font-size:11px;margin-top:5px}
+.nav{display:flex;gap:16px;color:#e4eaf7;font-size:14px}
+.nav a{padding:9px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:#e9fbff;color:#fff}
+.header-actions{display:flex;align-items:center;gap:10px}
+.top-btn,.ghost-btn{
+  min-height:42px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.18);
+}
+.top-btn{background:linear-gradient(135deg,#f9ffff,#baf6ff);color:#07101f;border:0;box-shadow:0 0 26px rgba(0,220,255,.18)}
+.ghost-btn{background:rgba(255,255,255,.06);color:#fff}
+.menu-btn{display:none;width:42px;height:42px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:22px}
+.mobile-menu{display:none;border-top:1px solid rgba(255,255,255,.08);padding:0 16px 12px;background:rgba(5,7,13,.96)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#e4eaf7}
+
+section{padding:70px 0}
+.label{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f5fbff;font-size:13px;margin-bottom:16px;box-shadow:inset 0 0 22px rgba(255,255,255,.035)}
+.label:before{content:"";width:8px;height:8px;margin-right:8px;background:#f7ffff;box-shadow:0 0 18px #fff,0 0 28px rgba(0,220,255,.9)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:60px;line-height:1.02;letter-spacing:-2px;margin-bottom:18px;color:#fff;text-shadow:0 0 28px rgba(255,255,255,.12)}
+h2{font-size:42px;line-height:1.12;letter-spacing:-1px;margin-bottom:14px;color:#fff}
+h3{font-size:22px;margin-bottom:10px;color:#fff}
+.text{color:#c8d3e7;font-size:16px;line-height:1.65;max-width:790px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;font-weight:900;border:1px solid rgba(255,255,255,.18);transition:.2s ease;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:linear-gradient(135deg,#ffffff,#dffbff);color:#07101f;border:0;box-shadow:0 0 28px rgba(255,255,255,.14),0 0 34px rgba(0,220,255,.12)}
+.btn.blue{background:linear-gradient(135deg,#00d6ff,#a3f3ff);color:#061018;border:0;box-shadow:0 0 30px rgba(0,220,255,.18)}
+.btn.purple{background:linear-gradient(135deg,#8b5cff,#c7b5ff);color:#fff;border:0;box-shadow:0 0 30px rgba(139,92,255,.18)}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035)),rgba(11,15,26,.88);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 60px rgba(0,0,0,.28);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;right:0;top:0;width:92px;height:92px;border-top:1px solid rgba(255,255,255,.38);border-right:1px solid rgba(255,255,255,.38)}
+.panel:after{content:"";position:absolute;left:0;bottom:0;width:92px;height:92px;border-left:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28)}
+.panel>*{position:relative;z-index:1}
+
+.hero{position:relative;min-height:calc(100vh - 76px);display:flex;align-items:flex-end;overflow:hidden;background:#030408;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.64) 62%,#05060a 100%),radial-gradient(circle at 22% 20%,rgba(255,255,255,.13),transparent 25%),radial-gradient(circle at 75% 24%,rgba(0,220,255,.13),transparent 26%)}
+.hero-lines{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);opacity:.55;mask-image:linear-gradient(180deg,transparent,black 22%,black 72%,transparent)}
+.hero-lines:before{content:"";position:absolute;left:-20%;top:22%;width:140%;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 24px #fff,0 0 42px rgba(0,220,255,.7);transform:rotate(-10deg)}
+.hero-lines:after{content:"";position:absolute;left:-15%;top:58%;width:120%;height:1px;background:linear-gradient(90deg,transparent,#bff6ff,transparent);box-shadow:0 0 24px rgba(191,246,255,.8);transform:rotate(8deg)}
+.hero-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(0,220,255,.14),transparent 70%);z-index:2;pointer-events:none;left:50%;top:30%;transform:translate(-50%,-50%);filter:blur(3px)}
+.hero-content{position:relative;z-index:3;width:100%;padding:82px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1fr .88fr;gap:28px;align-items:end}
+.typing-box{min-height:136px}.cursor{color:#e8fbff;animation:blink .8s infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.hero-text{color:#e6eefb;font-size:18px;line-height:1.68;max-width:760px}
+.hero-card{padding:22px;min-height:405px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05)),rgba(8,12,22,.74);backdrop-filter:blur(12px)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.chip{padding:8px 11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#f1f7ff;font-size:12px}.dots{display:flex;gap:8px}.dots span{display:block;width:10px;height:10px}.dots span:nth-child(1){background:#fff;box-shadow:0 0 16px #fff}.dots span:nth-child(2){background:#00d6ff;box-shadow:0 0 16px #00d6ff}.dots span:nth-child(3){background:#ffce67;box-shadow:0 0 16px #ffce67}
+.light-board{position:relative;height:252px;border:1px solid rgba(255,255,255,.12);background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.08),transparent 34%),linear-gradient(145deg,#101827,#050811);overflow:hidden}
+.light-line{position:absolute;height:10px;background:#fff;border-radius:999px;transform-origin:left center;box-shadow:0 0 8px #fff,0 0 24px rgba(255,255,255,.76),0 0 42px rgba(0,220,255,.35)}
+.a1{width:112px;left:76px;top:58px;transform:rotate(0deg)}.a2{width:112px;left:188px;top:58px;transform:rotate(60deg)}.a3{width:112px;left:244px;top:155px;transform:rotate(120deg)}.a4{width:112px;left:188px;top:252px;transform:rotate(180deg)}.a5{width:112px;left:76px;top:252px;transform:rotate(240deg)}.a6{width:112px;left:20px;top:155px;transform:rotate(300deg)}.a7{width:98px;left:244px;top:155px;transform:rotate(0deg)}.a8{width:98px;left:342px;top:155px;transform:rotate(60deg)}.a9{width:98px;left:391px;top:240px;transform:rotate(120deg)}
+.hero-mini{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{padding:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11)}.mini b{display:block;margin-bottom:4px;color:#fff}.mini span{color:#c8d3e7;font-size:13px;line-height:1.45}
+.hero-stats{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}.stat b{display:block;font-size:22px;margin-bottom:5px}.stat span{color:#ccd6e8;font-size:13px;line-height:1.45}
+
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:24px}.section-head .text{max-width:560px;margin-bottom:0}
+.design-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.design-card{padding:18px;cursor:pointer;transition:.2s ease;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.design-card:hover,.design-card.active{transform:translateY(-4px);border-color:rgba(0,220,255,.44);box-shadow:0 0 38px rgba(0,220,255,.11),0 22px 60px rgba(0,0,0,.32)}
+.design-preview{height:150px;border:1px solid rgba(255,255,255,.10);background:#050914;margin-bottom:15px;display:grid;place-items:center;overflow:hidden;position:relative}
+.design-preview svg{width:86%;height:86%;filter:drop-shadow(0 0 10px rgba(255,255,255,.65)) drop-shadow(0 0 25px rgba(0,220,255,.25))}
+.design-preview .photo-note{position:absolute;left:10px;bottom:9px;font-size:11px;color:#aeb8cf;background:rgba(0,0,0,.38);padding:5px 7px;border:1px solid rgba(255,255,255,.12)}
+.design-card p{color:#c8d3e7;line-height:1.55;font-size:14px;margin-bottom:16px}.select-tag{display:inline-flex;width:max-content;padding:8px 10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-size:12px;font-weight:900;color:#e6faff}.design-card.active .select-tag{background:#fff;color:#07101f}
+.rooms-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.room-card{padding:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);cursor:pointer;font-weight:900;min-height:92px;display:flex;align-items:flex-end;transition:.2s ease}.room-card:hover,.room-card.active{border-color:rgba(0,220,255,.48);background:rgba(0,220,255,.10);transform:translateY(-2px)}
+
+.order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}.order-summary{padding:22px}.summary-box{display:grid;gap:10px;margin-top:18px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.055)}.summary-row span{color:#c8d3e7}.summary-row b{text-align:right}
+.form{padding:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#c8d3e7;font-weight:900}.field input,.field select,.field textarea{width:100%;min-height:50px;padding:0 13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.065);color:#fff;outline:none}.field textarea{min-height:112px;padding:12px 13px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(0,220,255,.55);box-shadow:0 0 0 3px rgba(0,220,255,.08)}.field option{background:#0b1220;color:#fff}.hint{margin-top:12px;color:#aeb8cf;font-size:13px;line-height:1.5}.whatsapp-btn{width:100%;margin-top:14px}.status{display:none;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,220,255,.08);color:#e8fbff;font-size:13px;line-height:1.5}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery-card{min-height:270px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02)),rgba(7,12,22,.82)}.gallery-placeholder{height:170px;border:1px dashed rgba(255,255,255,.18);display:grid;place-items:center;color:#aeb8cf;margin-bottom:14px;background:rgba(255,255,255,.035);text-align:center;padding:14px}.gallery-card p{color:#c8d3e7;line-height:1.5;font-size:14px;margin-bottom:0}
+
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.spec{padding:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055)}.spec b{display:block;font-size:20px}.spec span{display:block;margin-top:6px;color:#c8d3e7;font-size:13px;line-height:1.45}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.contact{padding:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055)}.contact span{display:block;color:#aeb8cf;font-size:13px;margin-bottom:6px}.contact b{font-size:20px}
+.footer{padding:32px 0;color:#8793aa;border-top:1px solid rgba(255,255,255,.10);font-size:13px}
+
+@media(max-width:1020px){.hero-grid,.order-grid{grid-template-columns:1fr}.design-grid{grid-template-columns:1fr 1fr}.rooms-grid{grid-template-columns:1fr 1fr 1fr}.spec-grid,.contacts-grid,.gallery-grid{grid-template-columns:1fr 1fr}.hero-card{min-height:auto}.header-actions .ghost-btn{display:none}.nav{display:none}.menu-btn{display:block}}
+@media(max-width:620px){.header-inner{min-height:68px}.logo-text b{font-size:18px}.top-btn{display:none}section{padding:46px 0}h1{font-size:42px;letter-spacing:-1px}.typing-box{min-height:106px}h2{font-size:32px}.hero-content{padding:70px 0 42px}.hero-stats,.hero-mini,.design-grid,.rooms-grid,.form-grid,.spec-grid,.contacts-grid,.gallery-grid{grid-template-columns:1fr}.light-board{height:220px}.btn{width:100%;text-align:center}.section-head{display:block}.section-head .text{margin-top:10px}.summary-row{display:grid}.summary-row b{text-align:left}}
+
+/* v3 client improvements */
+
+.video-fallback{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(circle at 25% 20%,rgba(255,255,255,.16),transparent 20%),
+    radial-gradient(circle at 72% 28%,rgba(0,220,255,.18),transparent 24%),
+    radial-gradient(circle at 45% 75%,rgba(155,105,255,.16),transparent 28%),
+    linear-gradient(135deg,#05070d,#091421 48%,#04050a);
+  overflow:hidden;
+}
+
+.fallback-shape{
+  position:absolute;
+  height:10px;
+  width:180px;
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 0 9px #fff,0 0 24px rgba(255,255,255,.72),0 0 46px rgba(0,220,255,.35);
+  opacity:.75;
+  animation:floatLines 7s ease-in-out infinite alternate;
+}
+
+.fallback-shape.s1{left:10%;top:28%;transform:rotate(0deg)}
+.fallback-shape.s2{right:10%;top:38%;transform:rotate(60deg);animation-delay:.8s}
+.fallback-shape.s3{left:35%;bottom:22%;transform:rotate(120deg);animation-delay:1.4s}
+
+@keyframes floatLines{
+  from{translate:0 0;opacity:.52}
+  to{translate:22px -18px;opacity:.95}
+}
+
+.hero video{
+  z-index:0;
+  background:transparent;
+}
+
+.quick-order-bar{
+  position:fixed;
+  left:50%;
+  bottom:14px;
+  transform:translateX(-50%);
+  z-index:50;
+  width:min(760px,calc(100% - 22px));
+  pointer-events:none;
+}
+
+.quick-order-inner{
+  pointer-events:auto;
+  min-height:58px;
+  padding:10px 10px 10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(5,8,15,.82);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(18px);
+  box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 28px rgba(0,220,255,.12);
+}
+
+.quick-order-inner span{
+  color:#e7f6ff;
+  font-weight:900;
+  font-size:14px;
+}
+
+.quick-order-btn{
+  min-height:42px;
+  padding:0 16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#061018;
+  font-weight:1000;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#fff,#baf6ff);
+  box-shadow:0 0 22px rgba(0,220,255,.14);
+}
+
+.fast-request{
+  padding:24px 0 0;
+}
+
+.fast-request-grid{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:14px;
+  align-items:center;
+}
+
+.fast-card{
+  padding:18px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg,rgba(0,220,255,.10),rgba(155,105,255,.08)),rgba(255,255,255,.045);
+}
+
+.fast-card b{
+  display:block;
+  font-size:20px;
+  margin-bottom:6px;
+}
+
+.fast-card span{
+  color:#c8d3e7;
+  line-height:1.5;
+}
+
+.gallery-tabs{
+  display:flex;
+  gap:10px;
+  overflow:auto;
+  padding-bottom:10px;
+  margin-bottom:12px;
+}
+
+.gallery-tab{
+  flex:0 0 auto;
+  min-height:42px;
+  padding:0 15px;
+  background:rgba(255,255,255,.065);
+  border:1px solid rgba(255,255,255,.14);
+  color:#e9f3ff;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.gallery-tab.active{
+  background:#fff;
+  color:#07101f;
+}
+
+.inspiration-scroll{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(220px,1fr));
+  gap:16px;
+}
+
+.inspiration-card{
+  min-height:355px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.inspiration-card:hover,
+.inspiration-card.active{
+  transform:translateY(-4px);
+  border-color:rgba(0,220,255,.44);
+  box-shadow:0 0 38px rgba(0,220,255,.12),0 22px 60px rgba(0,0,0,.36);
+}
+
+.photo-slot{
+  height:210px;
+  border:1px solid rgba(255,255,255,.12);
+  margin-bottom:14px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#e7f4ff;
+  font-weight:900;
+  position:relative;
+  overflow:hidden;
+}
+
+.photo-slot:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%),
+    radial-gradient(circle at 50% 42%,rgba(255,255,255,.18),transparent 30%);
+}
+
+.photo-slot:after{
+  content:"";
+  position:absolute;
+  left:18%;
+  top:47%;
+  width:64%;
+  height:8px;
+  background:#fff;
+  border-radius:999px;
+  box-shadow:0 0 8px #fff,0 0 24px rgba(255,255,255,.72),0 0 42px rgba(0,220,255,.38);
+}
+
+.photo-slot span{
+  position:relative;
+  z-index:1;
+  padding:8px 10px;
+  background:rgba(0,0,0,.38);
+  border:1px solid rgba(255,255,255,.13);
+  font-size:13px;
+  line-height:1.35;
+}
+
+.honey-bg{background:radial-gradient(circle at 50% 42%,rgba(0,220,255,.18),transparent 34%),linear-gradient(135deg,#101827,#050811)}
+.honey-bg.alt{background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.14),transparent 32%),linear-gradient(135deg,#15182a,#060914)}
+.square-bg{background:radial-gradient(circle at 45% 40%,rgba(255,205,95,.16),transparent 34%),linear-gradient(135deg,#111827,#050811)}
+.square-bg.alt{background:radial-gradient(circle at 55% 38%,rgba(0,220,255,.15),transparent 34%),linear-gradient(135deg,#10141e,#060914)}
+.triangle-bg{background:radial-gradient(circle at 58% 42%,rgba(155,105,255,.20),transparent 34%),linear-gradient(135deg,#141225,#050811)}
+.triangle-bg.alt{background:radial-gradient(circle at 48% 45%,rgba(255,255,255,.13),transparent 34%),linear-gradient(135deg,#15111d,#060914)}
+.mix-bg{background:radial-gradient(circle at 55% 38%,rgba(0,220,255,.17),transparent 28%),radial-gradient(circle at 28% 74%,rgba(155,105,255,.17),transparent 28%),linear-gradient(135deg,#101827,#050811)}
+.mix-bg.alt{background:radial-gradient(circle at 45% 46%,rgba(255,205,95,.13),transparent 32%),linear-gradient(135deg,#12162a,#060914)}
+
+.inspiration-info b{
+  display:block;
+  font-size:18px;
+  margin-bottom:5px;
+}
+
+.inspiration-info small{
+  color:#b8c4d8;
+  line-height:1.45;
+}
+
+.select-photo{
+  margin-top:14px;
+  min-height:42px;
+  width:100%;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.065);
+  color:#fff;
+  font-weight:1000;
+  cursor:pointer;
+}
+
+.inspiration-card.active .select-photo{
+  background:#fff;
+  color:#07101f;
+  border:0;
+}
+
+.gallery-hint{
+  margin-top:14px;
+  padding:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.05);
+  color:#cbd7e9;
+  line-height:1.55;
+}
+
+@media(max-width:1020px){
+  .inspiration-scroll{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:620px){
+  .quick-order-inner{
+    min-height:60px;
+    border-radius:0;
+  }
+  .quick-order-inner span{
+    font-size:12px;
+    line-height:1.25;
+  }
+  .quick-order-btn{
+    min-width:132px;
+    font-size:13px;
+  }
+  .fast-request-grid{
+    grid-template-columns:1fr;
+  }
+  .inspiration-scroll{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:12px;
+  }
+  .inspiration-card{
+    min-width:82%;
+    scroll-snap-align:start;
+  }
+}
+
+
+/* v4 real gallery images */
+.photo-slot.real-photo{height:230px;padding:0;background:#060912;}
+.photo-slot.real-photo:before,.photo-slot.real-photo:after{display:none;}
+.photo-slot.real-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.25s ease;}
+.inspiration-card:hover .photo-slot.real-photo img,.inspiration-card.active .photo-slot.real-photo img{transform:scale(1.045);}
+.inspiration-card{overflow:hidden;}
+.inspiration-info small{min-height:42px;display:block;}
+.gallery-tabs{position:sticky;top:74px;z-index:7;padding-top:8px;background:linear-gradient(180deg,rgba(3,5,13,.96),rgba(3,5,13,.72),transparent);backdrop-filter:blur(8px);}
+@media(max-width:620px){.photo-slot.real-photo{height:245px}.gallery-tabs{top:0}}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <div class="logo-mark"></div>
+      <div class="logo-text"><b>ONELIGHT</b><span>LED панели · Алматы</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#designs">Дизайны</a>
+      <a href="#rooms">Помещения</a>
+      <a href="#gallery">Примеры</a>
+      <a href="#order">Заявка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost-btn" href="https://instagram.com/ai_lkhm">Instagram</a>
+      <a class="top-btn" href="#order">Оставить заказ</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#designs">Дизайны</a>
+    <a href="#rooms">Помещения</a>
+    <a href="#gallery">Примеры</a>
+    <a href="#order">Оставить заказ</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+</header>
+
+<div class="quick-order-bar">
+  <div class="quick-order-inner">
+    <span>Выберите дизайн и отправьте заявку за минуту</span>
+    <a href="#order" class="quick-order-btn">Оставить заявку</a>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="video-fallback" id="videoFallback">
+      <div class="fallback-shape s1"></div>
+      <div class="fallback-shape s2"></div>
+      <div class="fallback-shape s3"></div>
+    </div>
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+      <source src="./hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-lines"></div><div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="container hero-grid">
+        <div>
+          <div class="label">Световые LED конструкции под интерьер</div>
+          <div class="typing-box"><h1><span id="typedText">Выберите дизайн света</span><span class="cursor">|</span></h1></div>
+          <p class="hero-text">Соты, квадраты, треугольники и смешанные схемы с ветками для гаража, салона, СТО, офиса и других помещений. Выберите стиль, тип панелей и отправьте заявку в WhatsApp — расчёт стоимости сделаем отдельно.</p>
+          <div class="btn-row">
+            <a class="btn light" href="#designs">Выбрать дизайн</a>
+            <a class="btn blue" href="#order">Оставить заказ</a>
+            <a class="btn" href="https://wa.me/77476914535">WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>4 формы</b><span>соты, квадраты, треугольники, микс</span></div>
+            <div class="stat"><b>4000К / 6500К</b><span>нейтральный и холодный свет</span></div>
+            <div class="stat"><b>220В</b><span>подключение</span></div>
+            <div class="stat"><b>1 год</b><span>гарантия</span></div>
+          </div>
+        </div>
+        <div class="panel hero-card">
+          <div class="card-head"><div class="chip">пример схемы</div><div class="dots"><span></span><span></span><span></span></div></div>
+          <div class="light-board">
+            <div class="light-line a1"></div><div class="light-line a2"></div><div class="light-line a3"></div><div class="light-line a4"></div><div class="light-line a5"></div><div class="light-line a6"></div><div class="light-line a7"></div><div class="light-line a8"></div><div class="light-line a9"></div>
+          </div>
+          <div class="hero-mini">
+            <div class="mini"><b>Под дизайн</b><span>форма выбирается под помещение</span></div>
+            <div class="mini"><b>Через QR</b><span>клиент сразу попадает на сайт</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fast-request">
+    <div class="container fast-request-grid">
+      <div class="fast-card">
+        <b>Не хотите листать до конца?</b>
+        <span>Заявка всегда доступна сверху и снизу экрана. Клиент выбирает стиль, помещение и сразу отправляет всё в WhatsApp.</span>
+      </div>
+      <a class="btn light" href="#order">Перейти к заявке</a>
+    </div>
+  </section>
+
+  <section id="designs">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="label">Шаг 1</div><h2>Выберите стиль конструкции</h2></div>
+        <p class="text">Клиент выбирает примерный дизайн, а точный размер, количество деталей и стоимость ты потом считаешь через свой внутренний калькулятор. Вот так бизнес не превращается в арифметическую каторгу.</p>
+      </div>
+      <div class="design-grid" id="designGrid">
+        <div class="panel design-card active" data-design="Соты" data-desc="Классическая световая схема из шестиугольников.">
+          <div><div class="design-preview"><svg viewBox="0 0 260 170"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M68 26 L113 26 L136 65 L113 104 L68 104 L45 65 Z"/><path d="M136 65 L181 65 L204 104 L181 143 L136 143 L113 104 Z"/><path d="M68 104 L113 104 L136 143 L113 182 L68 182 L45 143 Z"/></g></svg><span class="photo-note">сюда можно поставить фото</span></div><h3>Соты</h3><p>Самый популярный вариант для гаража, комнаты, студии, зоны отдыха.</p></div><span class="select-tag">Выбрано</span>
+        </div>
+        <div class="panel design-card" data-design="Квадраты" data-desc="Строгая схема с прямыми углами 90°.">
+          <div><div class="design-preview"><svg viewBox="0 0 260 170"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M45 35 H105 V95 H45 Z"/><path d="M105 35 H165 V95 H105 Z"/><path d="M165 35 H225 V95 H165 Z"/><path d="M105 95 H165 V155 H105 Z"/></g></svg><span class="photo-note">сюда можно поставить фото</span></div><h3>Квадраты</h3><p>Хорошо смотрится в офисах, салонах и строгих интерьерах.</p></div><span class="select-tag">Выбрать</span>
+        </div>
+        <div class="panel design-card" data-design="Треугольники" data-desc="Динамичная схема с диагоналями и угловыми переходами.">
+          <div><div class="design-preview"><svg viewBox="0 0 260 170"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M60 140 L130 30 L200 140 Z"/><path d="M130 30 L220 30 L200 140"/><path d="M60 140 L30 85 L130 30"/></g></svg><span class="photo-note">сюда можно поставить фото</span></div><h3>Треугольники</h3><p>Более резкий и необычный стиль для акцентной стены.</p></div><span class="select-tag">Выбрать</span>
+        </div>
+        <div class="panel design-card" data-design="Микс с ветками" data-desc="Смешанная схема: соты, квадраты, треугольники и линии.">
+          <div><div class="design-preview"><svg viewBox="0 0 260 170"><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M55 50 L95 50 L115 85 L95 120 L55 120 L35 85 Z"/><path d="M115 85 H175"/><path d="M175 85 L215 45"/><path d="M175 85 L215 125"/><path d="M95 120 H165 V160 H95 Z"/></g></svg><span class="photo-note">сюда можно поставить фото</span></div><h3>Микс с ветками</h3><p>Индивидуальный вариант под конкретную стену или помещение.</p></div><span class="select-tag">Выбрать</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="label">Шаг 2</div><h2>Для какого помещения?</h2></div>
+        <p class="text">Разные помещения требуют разного характера света: где-то нужен эффект, где-то рабочее освещение, а где-то клиент просто хочет, чтобы было “дорого-богато”, куда без этого.</p>
+      </div>
+      <div class="rooms-grid" id="roomGrid">
+        <div class="room-card active" data-room="Гараж">Гараж</div>
+        <div class="room-card" data-room="Салон">Салон</div>
+        <div class="room-card" data-room="СТО">СТО</div>
+        <div class="room-card" data-room="Офис">Офис</div>
+        <div class="room-card" data-room="Комната / дом">Комната / дом</div>
+        <div class="room-card" data-room="Другое помещение">Другое</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="label">Примеры</div><h2>Выберите вариант по фото</h2></div>
+        <p class="text">Клиент листает реальные примеры, выбирает понравившийся вариант, а сайт сам подставляет дизайн и помещение в заявку WhatsApp.</p>
+      </div>
+
+      <div class="gallery-tabs" id="galleryTabs">
+        <button class="gallery-tab active" data-filter="all">Все</button>
+        <button class="gallery-tab" data-filter="Соты">Соты</button>
+        <button class="gallery-tab" data-filter="Квадраты">Квадраты</button>
+        <button class="gallery-tab" data-filter="Треугольники">Треугольники</button>
+        <button class="gallery-tab" data-filter="Ветки / линии">Ветки / линии</button>
+        <button class="gallery-tab" data-filter="Микс с ветками">Микс</button>
+      </div>
+
+      <div class="inspiration-scroll" id="inspirationGrid">
+        <div class="panel inspiration-card active" data-filter="Соты" data-design="Соты" data-room="Универсальный шаблон" data-title="Классические соты">
+          <div class="photo-slot real-photo"><img src="assets/photo-01.jpg" alt="Классические соты" loading="lazy"></div>
+          <div class="inspiration-info"><b>Классические соты</b><small>Универсальный шаблон · Чистая схема сот для быстрого выбора формы.</small></div>
+          <button class="select-photo">Выбрано</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Гараж / СТО" data-title="Соты для гаража">
+          <div class="photo-slot real-photo"><img src="assets/photo-02.jpg" alt="Соты для гаража" loading="lazy"></div>
+          <div class="inspiration-info"><b>Соты для гаража</b><small>Гараж / СТО · Потолочная сетка с рамкой для авто-зоны.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Паркинг / СТО" data-title="Соты для автозоны">
+          <div class="photo-slot real-photo"><img src="assets/photo-03.jpg" alt="Соты для автозоны" loading="lazy"></div>
+          <div class="inspiration-info"><b>Соты для автозоны</b><small>Паркинг / СТО · Соты над автомобилем в тёмном помещении.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Квадраты" data-design="Квадраты" data-room="Гараж / шоурум" data-title="Ромбовый дизайн">
+          <div class="photo-slot real-photo"><img src="assets/photo-04.jpg" alt="Ромбовый дизайн" loading="lazy"></div>
+          <div class="inspiration-info"><b>Ромбовый дизайн</b><small>Гараж / шоурум · Диагональная геометрия для эффектного потолка.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Коллаж вариантов" data-title="Варианты сот">
+          <div class="photo-slot real-photo"><img src="assets/photo-05.jpg" alt="Варианты сот" loading="lazy"></div>
+          <div class="inspiration-info"><b>Варианты сот</b><small>Коллаж вариантов · Подборка разных схем и цветов подсветки.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Барбершоп / салон" data-title="Соты для салона">
+          <div class="photo-slot real-photo"><img src="assets/photo-06.jpg" alt="Соты для салона" loading="lazy"></div>
+          <div class="inspiration-info"><b>Соты для салона</b><small>Барбершоп / салон · Потолочная сетка сот для рабочей зоны.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Барбершоп / салон" data-title="Соты на тёмной стене">
+          <div class="photo-slot real-photo"><img src="assets/photo-07.jpg" alt="Соты на тёмной стене" loading="lazy"></div>
+          <div class="inspiration-info"><b>Соты на тёмной стене</b><small>Барбершоп / салон · Соты на тёмной поверхности для брутального интерьера.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Квадраты" data-design="Квадраты" data-room="Гараж / детейлинг" data-title="Квадратный микс">
+          <div class="photo-slot real-photo"><img src="assets/photo-08.jpg" alt="Квадратный микс" loading="lazy"></div>
+          <div class="inspiration-info"><b>Квадратный микс</b><small>Гараж / детейлинг · Квадраты и ромбы для авто-помещения.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Салон красоты" data-title="Соты для светлого салона">
+          <div class="photo-slot real-photo"><img src="assets/photo-09.jpg" alt="Соты для светлого салона" loading="lazy"></div>
+          <div class="inspiration-info"><b>Соты для светлого салона</b><small>Салон красоты · Мягкий свет для салона и кабинета.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Соты" data-design="Соты" data-room="Салон / офис" data-title="Потолочная рамка с сотами">
+          <div class="photo-slot real-photo"><img src="assets/photo-10.jpg" alt="Потолочная рамка с сотами" loading="lazy"></div>
+          <div class="inspiration-info"><b>Потолочная рамка с сотами</b><small>Салон / офис · Соты внутри большой световой рамки.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Треугольники" data-design="Треугольники" data-room="Ресепшен / офис" data-title="Геометрия для ресепшена">
+          <div class="photo-slot real-photo"><img src="assets/photo-11.jpg" alt="Геометрия для ресепшена" loading="lazy"></div>
+          <div class="inspiration-info"><b>Геометрия для ресепшена</b><small>Ресепшен / офис · Треугольная схема для входной зоны.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Микс с ветками" data-design="Микс с ветками" data-room="Офис / шоурум" data-title="Подвесной геометрический микс">
+          <div class="photo-slot real-photo"><img src="assets/photo-12.jpg" alt="Подвесной геометрический микс" loading="lazy"></div>
+          <div class="inspiration-info"><b>Подвесной геометрический микс</b><small>Офис / шоурум · Квадраты и треугольники на подвесе.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Ветки / линии" data-design="Ветки / линии" data-room="Лофт / студия" data-title="Линейные ветки на подвесе">
+          <div class="photo-slot real-photo"><img src="assets/photo-13.jpg" alt="Линейные ветки на подвесе" loading="lazy"></div>
+          <div class="inspiration-info"><b>Линейные ветки на подвесе</b><small>Лофт / студия · Свободные линии для креативного интерьера.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Треугольники" data-design="Треугольники" data-room="Салон / кафе" data-title="Подвесные треугольники">
+          <div class="photo-slot real-photo"><img src="assets/photo-14.jpg" alt="Подвесные треугольники" loading="lazy"></div>
+          <div class="inspiration-info"><b>Подвесные треугольники</b><small>Салон / кафе · Крупные треугольные LED-формы.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Ветки / линии" data-design="Ветки / линии" data-room="Тренажёрный зал" data-title="Ломаные линии для зала">
+          <div class="photo-slot real-photo"><img src="assets/photo-15.jpg" alt="Ломаные линии для зала" loading="lazy"></div>
+          <div class="inspiration-info"><b>Ломаные линии для зала</b><small>Тренажёрный зал · Динамичные световые линии над тренажёрами.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Ветки / линии" data-design="Ветки / линии" data-room="Коридор / фитнес" data-title="Chevron-линии для проходной зоны">
+          <div class="photo-slot real-photo"><img src="assets/photo-16.jpg" alt="Chevron-линии для проходной зоны" loading="lazy"></div>
+          <div class="inspiration-info"><b>Chevron-линии для проходной зоны</b><small>Коридор / фитнес · Повторяющиеся линии для коридора или зала.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Квадраты" data-design="Квадраты" data-room="Фитнес / офис" data-title="Квадратные линии для спортзала">
+          <div class="photo-slot real-photo"><img src="assets/photo-17.jpg" alt="Квадратные линии для спортзала" loading="lazy"></div>
+          <div class="inspiration-info"><b>Квадратные линии для спортзала</b><small>Фитнес / офис · Прямые контуры для большого пространства.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+
+        <div class="panel inspiration-card" data-filter="Микс с ветками" data-design="Микс с ветками" data-room="Тренажёрный зал" data-title="Пятиугольный микс">
+          <div class="photo-slot real-photo"><img src="assets/photo-18.jpg" alt="Пятиугольный микс" loading="lazy"></div>
+          <div class="inspiration-info"><b>Пятиугольный микс</b><small>Тренажёрный зал · Нестандартная форма для тёмного зала.</small></div>
+          <button class="select-photo">Выбрать</button>
+        </div>
+      </div>
+
+      <div class="gallery-hint">
+        <b>Как это будет после фото:</b>
+        клиент листает варианты, нажимает понравившийся, а сайт сам подставляет дизайн и помещение в заявку.
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="container order-grid">
+      <div class="panel order-summary">
+        <div class="label">Шаг 3</div>
+        <h2>Оставить заявку</h2>
+        <p class="text">Выберите дизайн, помещение и тип панелей. После отправки заявка уйдёт в WhatsApp, а точный расчёт уже делается отдельно.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Выбранный пример</span><b id="sumTemplate">Соты для гаража</b></div>
+          <div class="summary-row"><span>Дизайн</span><b id="sumDesign">Соты</b></div>
+          <div class="summary-row"><span>Описание</span><b id="sumDesc">Классическая световая схема из шестиугольников.</b></div>
+          <div class="summary-row"><span>Помещение</span><b id="sumRoom">Гараж</b></div>
+          <div class="summary-row"><span>Панель</span><b id="sumPanel">Подобрать самому</b></div>
+          <div class="summary-row"><span>Свет</span><b id="sumTemp">Подобрать самому</b></div>
+        </div>
+      </div>
+
+      <div class="panel form">
+        <div class="form-grid">
+          <div class="field"><label>Ваше имя</label><input id="clientName" placeholder="Например: Александр"></div>
+          <div class="field"><label>Телефон</label><input id="clientPhone" placeholder="+7 ..."></div>
+          <div class="field"><label>Тип LED-панелей</label><select id="panelType"><option>Подобрать самому</option><option>440 мм · 7 Вт</option><option>565 мм · 9 Вт</option><option>840 мм · 14 Вт</option><option>1175 мм · 18 Вт</option></select></div>
+          <div class="field"><label>Температура света</label><select id="lightTemp"><option>Подобрать самому</option><option>4000К · нейтральный</option><option>6500К · холодный</option></select></div>
+          <div class="field"><label>Примерный размер стены</label><input id="wallSize" placeholder="Например: 3×4 м"></div>
+          <div class="field"><label>Город / район</label><input id="clientCity" placeholder="Алматы"></div>
+          <div class="field full"><label>Комментарий</label><textarea id="clientComment" placeholder="Например: хочу квадраты для офиса, чтобы было ярко, но не слишком холодно"></textarea></div>
+        </div>
+        <button class="btn light whatsapp-btn" id="sendWhatsapp">Отправить заявку в WhatsApp</button>
+        <div class="status" id="statusBox"></div>
+        <div class="hint">Цена на сайте не считается специально. Так клиент не получает случайную “цифру с потолка”, а ты спокойно считаешь точную комплектацию через свой калькулятор.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><div class="label">Характеристики</div><h2>Основные параметры</h2></div>
+        <p class="text">Эти данные клиент видит сразу, чтобы понимать, что выбирает не гирлянду с рынка, а нормальную модульную систему.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec"><b>440 / 565 / 840 / 1175 мм</b><span>длина LED-панелей</span></div>
+        <div class="spec"><b>7 / 9 / 14 / 18 Вт</b><span>мощность панелей</span></div>
+        <div class="spec"><b>4000К / 6500К</b><span>нейтральный или холодный свет</span></div>
+        <div class="spec"><b>1 год</b><span>гарантия</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="label">Контакты</div><h2>Связаться с ONELIGHT</h2></div>
+        <p class="text">Лучше отправить фото помещения, пример желаемого дизайна и примерные размеры стены.</p>
+      </div>
+      <div class="contacts-grid">
+        <a class="contact" href="https://wa.me/77476914535"><span>WhatsApp</span><b>8747 691 45 35</b></a>
+        <a class="contact" href="https://t.me/ai_lkhm"><span>Telegram</span><b>@ai_lkhm</b></a>
+        <a class="contact" href="https://instagram.com/ai_lkhm"><span>Instagram</span><b>@ai_lkhm</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container">ONELIGHT · LED панели в Алматы · клиентский сайт для заявок через QR</div></footer>
+
+<script>
+var selectedDesign = "Соты";
+var selectedDesc = "Классическая световая схема из шестиугольников.";
+var selectedRoom = "Универсальный шаблон";
+var selectedTemplate = "Классические соты";
+var whatsappNumber = "77476914535";
+
+var phrases = ["Выберите дизайн света", "Соты для гаража", "Квадраты для офиса", "LED схема под ваш интерьер"];
+var phraseIndex = 0;
+var charIndex = 0;
+var deleting = false;
+var typed = document.getElementById("typedText");
+function typeLoop(){
+  var phrase = phrases[phraseIndex];
+  if(!deleting){
+    typed.textContent = phrase.slice(0, charIndex++);
+    if(charIndex > phrase.length + 10){ deleting = true; }
+  }else{
+    typed.textContent = phrase.slice(0, charIndex--);
+    if(charIndex < 0){ deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; charIndex = 0; }
+  }
+  setTimeout(typeLoop, deleting ? 35 : 72);
+}
+typeLoop();
+
+function updateSummary(){
+  var panel = document.getElementById("panelType").value;
+  var temp = document.getElementById("lightTemp").value;
+  document.getElementById("sumTemplate").textContent = selectedTemplate;
+  document.getElementById("sumDesign").textContent = selectedDesign;
+  document.getElementById("sumDesc").textContent = selectedDesc;
+  document.getElementById("sumRoom").textContent = selectedRoom;
+  document.getElementById("sumPanel").textContent = panel;
+  document.getElementById("sumTemp").textContent = temp;
+}
+
+document.querySelectorAll(".design-card").forEach(function(card){
+  card.addEventListener("click", function(){
+    document.querySelectorAll(".design-card").forEach(function(c){ c.classList.remove("active"); c.querySelector(".select-tag").textContent = "Выбрать"; });
+    card.classList.add("active");
+    card.querySelector(".select-tag").textContent = "Выбрано";
+    selectedDesign = card.getAttribute("data-design");
+    selectedDesc = card.getAttribute("data-desc");
+    selectedTemplate = selectedDesign;
+    updateSummary();
+    location.hash = "gallery";
+  });
+});
+
+document.querySelectorAll(".room-card").forEach(function(card){
+  card.addEventListener("click", function(){
+    document.querySelectorAll(".room-card").forEach(function(c){ c.classList.remove("active"); });
+    card.classList.add("active");
+    selectedRoom = card.getAttribute("data-room");
+    updateSummary();
+  });
+});
+
+document.getElementById("panelType").addEventListener("change", updateSummary);
+document.getElementById("lightTemp").addEventListener("change", updateSummary);
+
+
+var heroVideo = document.getElementById("heroVideo");
+if(heroVideo){
+  heroVideo.addEventListener("loadeddata", function(){
+    heroVideo.classList.add("video-ready");
+  });
+  heroVideo.addEventListener("error", function(){
+    heroVideo.style.display = "none";
+  });
+}
+
+document.querySelectorAll(".gallery-tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".gallery-tab").forEach(function(t){ t.classList.remove("active"); });
+    tab.classList.add("active");
+
+    var filter = tab.getAttribute("data-filter");
+    document.querySelectorAll(".inspiration-card").forEach(function(card){
+      var show = filter === "all" || card.getAttribute("data-filter") === filter;
+      card.style.display = show ? "" : "none";
+    });
+  });
+});
+
+function chooseInspiration(card){
+  document.querySelectorAll(".inspiration-card").forEach(function(c){
+    c.classList.remove("active");
+    var btn = c.querySelector(".select-photo");
+    if(btn) btn.textContent = "Выбрать";
+  });
+
+  card.classList.add("active");
+  var btn = card.querySelector(".select-photo");
+  if(btn) btn.textContent = "Выбрано";
+
+  selectedDesign = card.getAttribute("data-design");
+  selectedRoom = card.getAttribute("data-room");
+  selectedTemplate = card.getAttribute("data-title");
+  selectedDesc = "Клиент выбрал пример: " + selectedTemplate;
+
+  document.querySelectorAll(".design-card").forEach(function(dcard){
+    dcard.classList.remove("active");
+    dcard.querySelector(".select-tag").textContent = "Выбрать";
+    if(dcard.getAttribute("data-design") === selectedDesign){
+      dcard.classList.add("active");
+      dcard.querySelector(".select-tag").textContent = "Выбрано";
+    }
+  });
+
+  document.querySelectorAll(".room-card").forEach(function(rcard){
+    rcard.classList.remove("active");
+    if(rcard.getAttribute("data-room") === selectedRoom){
+      rcard.classList.add("active");
+    }
+  });
+
+  updateSummary();
+}
+
+document.querySelectorAll(".inspiration-card").forEach(function(card){
+  card.addEventListener("click", function(){
+    chooseInspiration(card);
+  });
+});
+
+document.getElementById("sendWhatsapp").addEventListener("click", function(){
+  var name = document.getElementById("clientName").value.trim();
+  var phone = document.getElementById("clientPhone").value.trim();
+  var panel = document.getElementById("panelType").value;
+  var temp = document.getElementById("lightTemp").value;
+  var wall = document.getElementById("wallSize").value.trim();
+  var city = document.getElementById("clientCity").value.trim();
+  var comment = document.getElementById("clientComment").value.trim();
+
+  var text = "Здравствуйте! Хочу оставить заявку ONELIGHT.%0A%0A" +
+    "Выбранный пример: " + encodeURIComponent(selectedTemplate) + "%0A" +
+    "Дизайн: " + encodeURIComponent(selectedDesign) + "%0A" +
+    "Описание: " + encodeURIComponent(selectedDesc) + "%0A" +
+    "Помещение: " + encodeURIComponent(selectedRoom) + "%0A" +
+    "Тип панели: " + encodeURIComponent(panel) + "%0A" +
+    "Свет: " + encodeURIComponent(temp) + "%0A" +
+    "Размер стены: " + encodeURIComponent(wall || "не указал") + "%0A" +
+    "Город/район: " + encodeURIComponent(city || "не указал") + "%0A" +
+    "Имя: " + encodeURIComponent(name || "не указал") + "%0A" +
+    "Телефон: " + encodeURIComponent(phone || "не указал") + "%0A" +
+    "Комментарий: " + encodeURIComponent(comment || "нет") + "%0A%0A" +
+    "Прошу рассчитать примерную стоимость и уточнить детали.";
+
+  var url = "https://wa.me/" + whatsappNumber + "?text=" + text;
+  var status = document.getElementById("statusBox");
+  status.style.display = "block";
+  status.textContent = "Открываю WhatsApp с готовой заявкой.";
+  window.open(url, "_blank");
+});
+
+document.getElementById("menuBtn").addEventListener("click", function(){
+  document.getElementById("mobileMenu").classList.toggle("open");
+});
+
+document.querySelectorAll(".mobile-menu a").forEach(function(link){
+  link.addEventListener("click", function(){ document.getElementById("mobileMenu").classList.remove("open"); });
+});
+
+updateSummary();
+</script>
+</body>
+</html>
